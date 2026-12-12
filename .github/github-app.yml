@@ -1,0 +1,55 @@
+scripts:
+  - name: Run
+    command: |
+      $ErrorActionPreference = 'Stop'
+      $root = (Get-Location).Path
+      $server = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, 0)
+      $server.Start()
+      Write-Output ("Local: http://127.0.0.1:{0}/" -f $server.LocalEndpoint.Port)
+      $routes = @{
+        '/' = @('index.html', 'text/html; charset=utf-8')
+        '/index.html' = @('index.html', 'text/html; charset=utf-8')
+        '/style.css' = @('style.css', 'text/css; charset=utf-8')
+        '/script.js' = @('script.js', 'text/javascript; charset=utf-8')
+      }
+      try {
+        while ($true) {
+          $client = $server.AcceptTcpClient()
+          $client.ReceiveTimeout = 5000
+          $client.SendTimeout = 5000
+          try {
+            $stream = $client.GetStream()
+            $reader = [System.IO.StreamReader]::new($stream)
+            $request = $reader.ReadLine()
+            if (-not $request) { continue }
+            $parts = $request.Split(' ')
+            do { $header = $reader.ReadLine() } while ($header)
+            $route = $routes[($parts[1] -split '\?')[0]]
+            $status = '200 OK'
+            $type = 'text/plain; charset=utf-8'
+            if ($parts[0] -notin @('GET', 'HEAD')) {
+              $status = '405 Method Not Allowed'
+              $body = [System.Text.Encoding]::UTF8.GetBytes('Method not allowed')
+            } elseif ($route) {
+              $body = [System.IO.File]::ReadAllBytes((Join-Path $root $route[0]))
+              $type = $route[1]
+            } else {
+              $status = '404 Not Found'
+              $body = [System.Text.Encoding]::UTF8.GetBytes('Not found')
+            }
+            $response = "HTTP/1.1 $status`r`nContent-Type: $type`r`nContent-Length: $($body.Length)`r`nCache-Control: no-store`r`nConnection: close`r`n`r`n"
+            $bytes = [System.Text.Encoding]::ASCII.GetBytes($response)
+            $stream.Write($bytes, 0, $bytes.Length)
+            if ($parts[0] -ne 'HEAD') { $stream.Write($body, 0, $body.Length) }
+          } catch [System.IO.IOException] {
+            Write-Warning ("Preview connection failed: {0}" -f $_.Exception.Message)
+          } finally {
+            $client.Dispose()
+          }
+        }
+      } finally {
+        $server.Stop()
+      }
+
+server_ready_pattern: 'Local:\s+(http://127\.0\.0\.1:\d+/)'
+auto_open_in_browser: true

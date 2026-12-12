@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf0">
+    <title>2026 마소 학교 축제</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#home">본문 바로가기</a>
+    <header class="site-header">
+      <nav class="navigation page-width" aria-label="주 메뉴">
+        <a class="brand" href="#home" aria-label="2026 마소 학교 축제 홈">
+          <span class="brand-mark" aria-hidden="true">M<span>✦</span></span>
+          <span>마소 학교 축제<span class="brand-year">MASO FESTIVAL 2026</span></span>
+        </a>
+        <div class="header-actions">
+          <button class="theme-toggle" type="button" aria-label="다크 모드로 전환" title="다크 모드로 전환">
+            <span class="theme-icon" aria-hidden="true">☾</span>
+            <span class="theme-toggle-label">다크 모드</span>
+          </button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+            <span class="hamburger" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="menu-toggle-label">메뉴 열기</span>
+          </button>
+        </div>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a class="nav-home" href="#home" aria-current="page">홈</a></li>
+          <li><button type="button" data-coming-soon>시간표</button></li>
+          <li><button type="button" data-coming-soon>부스 안내</button></li>
+          <li><button type="button" data-coming-soon>회차 시간표</button></li>
+          <li><button type="button" data-coming-soon>오시는 길</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="page-width" id="home" tabindex="-1">
+      <section class="hero" aria-labelledby="festival-title">
+        <div class="hero-art" aria-hidden="true">
+          <svg class="paper-garland" viewBox="0 0 1100 150" fill="none" preserveAspectRatio="none">
+            <path d="M-20 12Q550 165 1120 12" stroke="#887455" stroke-width="2"/>
+            <g stroke="#463e2e" stroke-opacity=".08" stroke-width="1">
+              <path d="M9 20L70 35L29 90Z" fill="#df6c55"/>
+              <path d="M98 41L160 53L121 110Z" fill="#e9bc48"/>
+              <path d="M189 59L251 68L214 124Z" fill="#478b7d"/>
+              <path d="M280 73L342 80L306 137Z" fill="#b9a7cb"/>
+              <path d="M371 83L433 87L399 144Z" fill="#e79979"/>
+              <path d="M463 90L525 91L494 148Z" fill="#e9bc48"/>
+              <path d="M555 91L617 90L587 148Z" fill="#478b7d"/>
+              <path d="M647 87L709 83L682 144Z" fill="#dc766c"/>
+              <path d="M738 80L800 73L777 137Z" fill="#b9a7cb"/>
+              <path d="M829 68L891 59L869 124Z" fill="#e9bc48"/>
+              <path d="M920 53L982 41L962 110Z" fill="#478b7d"/>
+              <path d="M1011 35L1073 20L1057 90Z" fill="#e79979"/>
+            </g>
+          </svg>
+          <span class="paper-chain chain-left"><i></i><i></i><i></i><i></i></span>
+          <span class="paper-chain chain-right"><i></i><i></i><i></i><i></i></span>
+          <span class="art-pencil"><span></span></span>
+          <svg class="art-apple" viewBox="0 0 120 140" fill="none">
+            <path d="M61 42Q56 24 65 12" stroke="#775235" stroke-width="7" stroke-linecap="round"/>
+            <path d="M65 30Q77 3 103 12Q97 38 65 30Z" fill="#47774c"/>
+            <path d="M61 47C17 17 0 65 19 104C30 133 46 131 61 125C77 132 94 128 105 102C122 63 102 20 61 47Z" fill="#d55c4f"/>
+            <path d="M30 61Q18 80 30 100" stroke="#f4a491" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <span class="art-sticker">12<span>DECEMBER</span><strong>12</strong><span>SATURDAY</span></span>
+          <span class="art-spark spark-left">✧</span>
+          <span class="art-spark spark-right">✦</span>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow"><span aria-hidden="true"></span> MASO SCHOOL FESTIVAL</p>
+          <h1 id="festival-title"><span>2026 마소</span><span class="title-highlight">학교 축제<span class="title-star" aria-hidden="true">✦</span></span></h1>
+          <p class="festival-date">
+            <time datetime="2026-12-12T10:00:00+09:00">2026. 12. 12.(토)</time>
+            <span class="date-divider" aria-hidden="true"></span>
+            <span>10:00~15:00</span>
+          </p>
+          <div class="countdown-panel">
+            <p class="countdown-status" id="festival-status" role="status">행사 시간을 확인하고 있습니다.</p>
+            <div class="countdown" id="countdown" role="timer" aria-label="축제 시작까지 남은 시간" hidden>
+              <span class="time-unit"><strong id="days">00</strong><span>일</span></span>
+              <span class="time-unit"><strong id="hours">00</strong><span>시</span></span>
+              <span class="time-unit"><strong id="minutes">00</strong><span>분</span></span>
+              <span class="time-unit"><strong id="seconds">00</strong><span>초</span></span>
+            </div>
+          </div>
+          <noscript><p>카운트다운과 메뉴 안내를 이용하려면 JavaScript를 켜 주세요.</p></noscript>
+        </div>
+      </section>
+
+      <aside class="live-banner" id="live-banner" aria-label="현재 진행 중인 행사" hidden>
+        <span class="live-badge"><span aria-hidden="true"></span> LIVE</span>
+        <p id="live-event" role="status"></p>
+      </aside>
+
+      <section class="shortcuts" aria-labelledby="shortcuts-title">
+        <div class="section-heading">
+          <h2 id="shortcuts-title">축제 바로가기</h2>
+          <span aria-hidden="true">골라 보는 축제의 즐거움 ✦</span>
+        </div>
+        <div class="shortcut-grid">
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">▦</span>
+            <span class="card-title">시간표</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">⚑</span>
+            <span class="card-title">부스 안내</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">◷</span>
+            <span class="card-title">회차 시간표</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="shortcut-card" type="button" data-coming-soon>
+            <span class="card-icon" aria-hidden="true">⌖</span>
+            <span class="card-title">오시는 길</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="apply-area">
+        <button class="apply-button" type="button" data-coming-soon>
+          <span aria-hidden="true">✳</span>
+          <span>체험 신청하기</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </main>
+
+    <dialog class="notice-dialog" aria-labelledby="notice-title">
+      <p id="notice-title">준비중입니다.</p>
+      <form method="dialog"><button class="notice-close" autofocus>확인</button></form>
+    </dialog>
+  </body>
+</html>
