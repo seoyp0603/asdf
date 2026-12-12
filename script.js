@@ -120,18 +120,24 @@ document.querySelectorAll("[data-coming-soon]").forEach((button) => {
   });
 });
 
-document.querySelector(".nav-home").addEventListener("click", () => {
-  closeMenu();
-  document.querySelector("#home").focus({ preventScroll: true });
+document.querySelectorAll(".nav-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    closeMenu();
+    if (link.getAttribute("href") === "#home") {
+      document.querySelector("#home").focus({ preventScroll: true });
+    }
+  });
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true" && !noticeDialog.open) {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true" && !noticeDialog?.open) {
     closeMenu();
     menuToggle.focus();
   }
 });
 
 window.matchMedia("(min-width: 760px)").addEventListener("change", closeMenu);
-updateFestival();
-setInterval(updateFestival, 1000);
+if (status) {
+  updateFestival();
+  setInterval(updateFestival, 1000);
+}
